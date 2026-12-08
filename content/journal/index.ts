@@ -9,6 +9,7 @@ import p_mountain_water_decaf from "./posts/mountain-water-decaf";
 import p_natural_vs_washed from "./posts/natural-vs-washed";
 import p_organic_coffee_gift from "./posts/organic-coffee-gift";
 import p_organic_coffee from "./posts/organic-coffee";
+import p_organic_day_2026 from "./posts/organic-day-2026";
 import p_organic_decaf_light_roast from "./posts/organic-decaf-light-roast";
 import p_organic_geisha_peru from "./posts/organic-geisha-peru";
 import p_organic_specialty from "./posts/organic-specialty";
@@ -17,4 +18,4 @@ import p_why_geisha_expensive from "./posts/why-geisha-expensive";
 import p_why_not_munoyaku from "./posts/why-not-munoyaku";
 
 /** Newest first. */
-export const posts: Post[] = [p_colombia_huila_organic, p_ethiopia_guji_natural, p_jas_mark, p_light_roast_hand_drip, p_mexico_chiapas_organic, p_mountain_water_decaf, p_natural_vs_washed, p_organic_coffee_gift, p_organic_coffee, p_organic_decaf_light_roast, p_organic_geisha_peru, p_organic_specialty, p_specialty_80_points, p_why_geisha_expensive, p_why_not_munoyaku].sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+export const posts: Post[] = [p_colombia_huila_organic, p_ethiopia_guji_natural, p_jas_mark, p_light_roast_hand_drip, p_mexico_chiapas_organic, p_mountain_water_decaf, p_natural_vs_washed, p_organic_coffee_gift, p_organic_coffee, p_organic_day_2026, p_organic_decaf_light_roast, p_organic_geisha_peru, p_organic_specialty, p_specialty_80_points, p_why_geisha_expensive, p_why_not_munoyaku].sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
