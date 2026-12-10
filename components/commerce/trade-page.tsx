@@ -1,5 +1,5 @@
 import type { Locale } from "@/content/products";
-import { trade, tradeFormUrl } from "@/content/trade";
+import { tastingFormUrl, trade, tradeFormUrl } from "@/content/trade";
 import { CartProvider } from "./cart";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
@@ -54,6 +54,12 @@ export function TradePage({ lang = "ja" }: { lang?: Locale }) {
             {en ? "Enquire about stocking SNöBI" : "取扱店について相談する"}
             <span>↗</span>
           </a>
+          {en && (
+            <a href={tastingFormUrl} target="_blank" rel="noopener noreferrer" className="commerce-button light">
+              Ask about tasting beans
+              <span>↗</span>
+            </a>
+          )}
         </div>
         <p className="trade-flow">
           {en

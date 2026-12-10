@@ -38,7 +38,7 @@ export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<En
   body.append(G.name, one(fd, "name"));
   body.append(G.email, email);
   body.append(G.type, one(fd, "type"));
-  for (const v of many(fd, "interest", F.interest.options)) body.append(G.interest, v);
+  for (const v of many(fd, "interest", F.interest.options)) body.append(G.interest, F.interest.google[v]);
   const usage = one(fd, "usage");
   if (F.usage.options.includes(usage)) body.append(G.usage, usage);
   if (one(fd, "tel")) body.append(G.tel, one(fd, "tel"));

@@ -22,7 +22,10 @@ export default function Trade() {
           <h1 id="tr-h1">{trade.h1}</h1>
           <p className="lead">{trade.lead}</p>
           <p className="sub">{trade.sub}</p>
-          <a className="v3-btn" href="#enquiry">{trade.cta}</a>
+          <p className="v3-trade-ctas">
+            <a className="v3-btn" href="#enquiry">{trade.cta}</a>
+            <a className="v3-btn ghost" href="#tasting">{trade.ctaTasting}</a>
+          </p>
         </div>
         <Photo className="ph" id="049" alt="SNöBIの袋を手渡す" sizes="(min-width:860px) 44vw, 100vw" priority />
       </section>

@@ -15,6 +15,14 @@ export const tradeFormUrl =
   "&entry.1093102172=" +
   encodeURIComponent("SNöBI / trade — 取扱いについて相談したい");
 
+/* Same Google Form, pre-filled with the tasting-bean choice (Google label 「発売前サンプル請求」; release 2026-12-10). Used by /en/trade. */
+export const tastingFormUrl =
+  FORM_URL +
+  "?usp=pp_url&entry.631131549=" +
+  encodeURIComponent("発売前サンプル請求") +
+  "&entry.1093102172=" +
+  encodeURIComponent("SNöBI / trade — 試飲用の豆について相談したい");
+
 export const trade = {
   title: "業務用・卸｜有機JASのスペシャルティコーヒー",
   description: "Tokyo Coffeeが焙煎する、有機JASのスペシャルティコーヒー4種。カフェ・小売店からの取扱いのご相談を受け付けています。",
@@ -23,6 +31,7 @@ export const trade = {
   lead: "Tokyo Coffeeがつくる4つのオーガニック・スペシャルティコーヒーを、あなたのお店へ。",
   sub: "ご注文は、Tokyo Coffeeの卸売で承ります。このページでは、取扱いのご相談を受け付けています。",
   cta: "取扱いについて相談する",
+  ctaTasting: "試飲用の豆を相談する",
   coffeesH2: "4種、すべて有機JAS。",
   coffeesLine: "デカフェも、有機JASのスペシャルティです。",
   factsH2: "お届けするもの。",
@@ -86,6 +95,9 @@ export const GOOGLE_FORM = {
   message: "entry.1093102172",
 } as const;
 
+/* The tasting-bean choice; /trade#tasting opens the form with it ticked. */
+export const TASTING_INTEREST = "試飲用の豆（無償）";
+
 export const tradeForm = {
   groups: { shop: "お店のこと", person: "ご担当者", ask: "ご相談の内容" },
   required: "必須",
@@ -98,8 +110,20 @@ export const tradeForm = {
   email: { label: "メールアドレス", placeholder: "例）hanako@example.jp" },
   tel: { label: "電話番号", placeholder: "例）03-1234-5678" },
   coffees: { label: "気になる豆", hint: "いくつでも選べます。" },
-  /* subset of the Google options: 「発売前サンプル請求」 and 「発売案内のみ希望」 are not offered (no samples promised; launched) */
-  interest: { label: "ご相談の内容", hint: "いくつでも選べます。", options: ["卸価格のご案内", "OEM・プライベートブランド", "Tokyo Coffee 既存商品"] },
+  /* Site label → Google Form label (character for character). The tasting-bean choice posts as Google's existing
+     「発売前サンプル請求」 (VERIFIED in the form's load data 2026-12-10), because the PR TIMES release of 2026-12-10 promises
+     free tasting beans via /trade (owner 2026-12-10: option A). 「発売案内のみ希望」 is not offered (launched). */
+  interest: {
+    label: "ご相談の内容",
+    hint: "いくつでも選べます。試飲用の豆は、種類や量をお店と相談して決めます。先着順で受け付けます。",
+    google: {
+      "卸価格のご案内": "卸価格のご案内",
+      [TASTING_INTEREST]: "発売前サンプル請求",
+      "OEM・プライベートブランド": "OEM・プライベートブランド",
+      "Tokyo Coffee 既存商品": "Tokyo Coffee 既存商品",
+    } as Record<string, string>,
+    get options() { return Object.keys(this.google); },
+  },
   usage: { label: "月間の豆の使用量（目安）", options: ["〜5kg", "5〜20kg", "20〜50kg", "50kg以上", "未定"] },
   message: { label: "ご質問・ご要望", placeholder: "メニューのこと、使い始めたい時期、気になることなど。" },
   privacy: "ご記入の内容は、取扱いのご連絡にのみ使います。",

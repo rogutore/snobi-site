@@ -40,7 +40,7 @@ export const storyJa = ["オーガニックスペシャルティコーヒーの�
 /* Story = one journey, Organic → People → Excellence → SNöBI (owner 2026-10-19 via the Codex hand-back, docs/codex/CC-HANDOFF-2026-10-19.md:
    "our starting point because of our love for organic, through our experiences and growth with people and community, and our
    commitment to excellence led us to snobi"). Every line rests on what the owner supplied: the organic conviction (humans and
-   ecology), 12 years of roasting, customers / staff / fellow coffee travellers, "the best coffee I've ever had" heard many times
+   ecology), more than 11 years of roasting (owner 2026-11-17), customers / staff / fellow coffee travellers, "the best coffee I've ever had" heard many times
    (no single named review: never set it as a testimonial with a name), cupping and testing every organic bean they can get.
    DRAFT for owner review; not invented events, dates or farm relationships. Not 「オーガニック専門」/"organic-only": the roastery's
    JAS certificate is 有機・非有機併用 (COPY-INVENTORY §4.2). */
@@ -52,7 +52,7 @@ export const storyJourneyJa: { label: string; frame: string; alt: string; cap: s
   {
     label: "People.", frame: "215", alt: "建物の入口の前に集まるチーム", cap: "02 — 建物の前で",
     lines: [
-      "12年、コーヒーを焙煎してきました。",
+      "11年以上、コーヒーを焙煎してきました。", /* was 12年; owner 2026-11-17: "just say more than 11" (founded 2015) */
       "お客さま、スタッフ、コーヒーを旅する仲間。出会った人たちと味わい、学び、育ってきました。",
       "「今まで飲んだ中で、いちばんおいしい」と、お客さまから何度も言っていただきました。その一言のために、焙煎しています。",
     ],

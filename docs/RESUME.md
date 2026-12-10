@@ -5,6 +5,14 @@ Read this first after compaction. Supporting docs:
 - `docs/design-research.md`, `docs/origins-research.md`, `docs/permission-emails.md`
 - Owner rules (memory): positioning = live copy ("Organic. And actually specialty." / 「有機も、味も。妥協しない。」 since 2026-10-09, DESIGN.md), never the old brief's "we show our work"; light/neutral art direction; world-class, not "mid"; plan before big builds.
 
+## 2026-12-11 — /trade tasting beans + Story 「11年以上」 LIVE
+- LIVE: `a4f0bccf-f9d4-42bd-bc51-a28e40f74120` (Noah 2026-12-11: "If it's good and ready to go, then deploy"). Branch `claude/trade-tasting-beans` on the live line (f67d280, the MAFF notice). Rollback: `npx wrangler versions deploy 2a972630-7527-42b3-99a6-09d031c46aa9@100% --yes`. (An intermediate 67c95290, tasting only, was live for ~1 h.)
+- In: option A of `docs/trade-tasting-beans-plan-2026-12-10.md`: 「試飲用の豆（無償）」 in the /trade form (posts as Google's 「発売前サンプル請求」), hero button 「試飲用の豆を相談する」 → /trade#tasting (ticks only that choice), EN "Ask about tasting beans" → pre-filled Google Form. Story 12年 → 「11年以上」 (owner 2026-11-17, never deployed until now). The café count (5) is written nowhere on purpose (Noah). Davy answers.
+- Email: the form's Apps Script (source `docs/wholesale-form-notify.gs`) puts 【試飲希望】 at the front of the subject. VERIFIED end to end on live: a real submission from snobi.jp/trade#tasting landed as 発売前サンプル請求.
+- Watch: that live submission's trigger run FAILED (0 s, no log; the 22:10 run before it succeeded with the same code). Re-sent by hand from the editor; the email arrived. INFERRED transient Google error. The form's Responses sheet ("Snobi CAFERES 2026 リード") is the record of truth; Apps Script mails failure notices to rogutore.
+- Test rows deleted from the form and the sheet (12-07, 12-10, 12-11 and the 10-09 one). Left: HOPE WORLD (real) and Noah's own 8/5 「株式会社TESTING」.
+- verify-site PASS on both previews and on snobi.jp after each promote.
+
 ## 2026-10-12 — PR TIMES release: direction changed (PR session; no site code touched)
 - The 10-09 draft `docs/launch-kit/pr-times-release.md` (site renewal) is NOT news: owner "is that newsworthy?" — scored 515/1000. Left unchanged; superseded by the proposal below until the owner decides.
 - Facts re-checked 2026-10-11: prices and product lines match `products.ts`; all 12 release URLs 200 with own canonical; live JSON-LD prices match (VERIFIED).

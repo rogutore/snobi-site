@@ -1,6 +1,6 @@
 "use client";
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { tradeForm as F } from "@/content/trade";
+import { TASTING_INTEREST, tradeForm as F } from "@/content/trade";
 import { PREFECTURES } from "@/content/prefectures";
 import { validate, type EnquiryState, type Field } from "@/lib/trade-enquiry";
 import { sendEnquiry } from "@/app/(ja)/(site)/trade/actions";
@@ -26,6 +26,21 @@ export function TradeForm({ coffees }: { coffees: Coffee[] }) {
     const ref = firstRef();
     if (hostRef.current) hostRef.current.value = ref.host ?? "";
     if (utmRef.current) utmRef.current.value = ref.utm ?? "";
+  }, []);
+  /* /trade#tasting (the hero's tasting-bean button, and links from the 2026-12-10 press release traffic): tick the
+     tasting choice instead of the wholesale default and bring the form into view. */
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    function selectTasting() {
+      if (window.location.hash !== "#tasting" || !formRef.current) return;
+      for (const box of formRef.current.querySelectorAll<HTMLInputElement>('input[name="interest"]')) {
+        box.checked = box.value === TASTING_INTEREST;
+      }
+      document.getElementById("enquiry")?.scrollIntoView();
+    }
+    selectTasting();
+    window.addEventListener("hashchange", selectTasting);
+    return () => window.removeEventListener("hashchange", selectTasting);
   }, []);
   useEffect(() => {
     if (state.status === "done") doneRef.current?.focus();
@@ -66,7 +81,7 @@ export function TradeForm({ coffees }: { coffees: Coffee[] }) {
   }
 
   return (
-    <form className="v3-form" noValidate onSubmit={onSubmit} onChange={onChange} aria-busy={pending}>
+    <form ref={formRef} className="v3-form" noValidate onSubmit={onSubmit} onChange={onChange} aria-busy={pending}>
       {alert && <p ref={alertRef} tabIndex={-1} className="v3-form-alert" role="alert">{alert}</p>}
 
       <Group no="01" title={F.groups.shop}>
